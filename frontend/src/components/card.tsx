@@ -1,4 +1,7 @@
+import { Delete } from "../icons/delete";
 import { ShareIcon } from "../icons/shareIcon";
+import { X } from "../icons/x";
+import { Youtube } from "../icons/youtube";
 
 interface CardProps {
     title:string,
@@ -12,20 +15,21 @@ export function Card({title,link,type}:CardProps){
                <div className="bg-blue-100 rounded-md max-w-60 border-gray-400  py-4 pr-2 pl-2 min-h-44" >
                  <div className="flex justify-between ">
                  <div className="flex  items-center ">
-                    <div className="pr-1">
-                        <ShareIcon/>
+                    <div className="pr-1 items-center">
+                      {type === "youtube" && <Youtube/> }  
+                       {type === "x" && <X/>} 
                     </div>
                     <div >
                        {title}
                     </div>
                  </div>
 
-                 <div className="flex py-1 px-8">
+                 <div className="flex py-1 pr-0 items-center">
                   <div>
                           <ShareIcon/>
                   </div>
-                  <div className="px-1.5">
-                           <ShareIcon/>
+                  <div className="px-2">
+                           <Delete/>
                   </div>
                  </div>
                  </div>
@@ -34,7 +38,7 @@ export function Card({title,link,type}:CardProps){
                 }
                 {type === "x" && 
                  <blockquote className="twitter-tweet pt-3">
-                 <a href={link.replace ("x.com","twitter.com")}>{link}</a>
+                  
                  </blockquote>
                  }
                </div>
