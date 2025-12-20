@@ -23,7 +23,7 @@ function Dashboard() {
       <div className="flex justify-end mr-2 gap-3 ">
 
           <Button onClick={async()=>{
-              const response= await axios.post(`${BACKEND_URL}/api/v1/braiin/share`,{
+              const response= await axios.post(`${BACKEND_URL}/api/v1/brain/share`,{
                     share:true
                },{
                 headers:{
